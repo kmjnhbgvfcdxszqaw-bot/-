@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اختبار الكاميرا المعملي - مادة IT</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #f4f7f6;
+            padding: 50px;
+        }
+        .container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            display: inline-block;
+        }
+        video {
+            border: 3px solid #333;
+            border-radius: 8px;
+            background-color: #000;
+            margin-top: 20px;
+        }
+        .status {
+            font-weight: bold;
+            color: #2c3e50;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>مشروع اختبار صلاحيات العتاد (Hardware Permissions)</h2>
+        <p>سيقوم المتصفح الآن بطلب إذن تشغيل الكاميرا لإتمام الاختبار العملي.</p>
+        
+        <!-- نافذة عرض فيديو الكاميرا -->
+        <video id="webcam" width="500" height="375" autoplay playsinline></video>
+        
+        <!-- رسالة حالة النظام -->
+        <div id="statusMessage" class="status"> جاري طلب إذن الكاميرا من المتصفح...</div>
+    </div>
+
+    <script>
+        // دالة تفعيل واستدعاء الكاميرا
+        async function startCamera() {
+            const video = document.getElementById('webcam');
+            const statusText = document.getElementById('statusMessage');
+
+            try {
+                // طلب الوصول إلى بث الفيديو من الكاميرا
+                const stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+                
+                // ربط بث الكاميرا بعنصر الفيديو في الصفحة
+                video.srcObject = stream;
+                
+                // تحديث الرسالة عند النجاح
+                statusText.innerHTML = "🟢 تم الاتصال بالكاميرا بنجاح وعرض البث!";
+                statusText.style.color = "green";
+            } catch (error) {
+                // التعامل مع الأخطاء (مثل رفض المستخدم للإذن أو عدم وجود كاميرا)
+                console.error("خطأ في الوصول للكاميرا: ", error);
+                statusText.innerHTML = "🔴 فشل الوصول: تم رفض الإذن أو الكاميرا غير متصلة.";
+                statusText.style.color = "red";
+            }
+        }
+
+        // تشغيل الدالة تلقائياً عند تحميل الصفحة
+        window.onload = startCamera;
+    </script>
+
+</body>
+</html>
